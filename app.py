@@ -9,4 +9,4 @@ def hello():
 if __name__ == '__main__':
   print("app.py is running")
 
-print(__)
+print(__name__)
