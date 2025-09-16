@@ -8,3 +8,5 @@ def hello():
 
 if __name__ == '__main__':
   print("app.py is running")
+
+print(__)
