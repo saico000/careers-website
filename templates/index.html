@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}キャリア採用 - 求人情報{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>あなたの夢のキャリアを見つけよう</h1>
+    <p>私たちと一緒に革新的なプロジェクトに取り組み、あなたのスキルを活かして成長しませんか？</p>
+</div>
+
+<section class="content-section">
+    <h2>現在募集中のポジション</h2>
+    <div class="job-grid">
+        {% for job in jobs %}
+        <div class="job-card">
+            <h3>{{ job.title }}</h3>
+            <div class="job-meta">
+                <span>{{ job.department }}</span>
+                <span>{{ job.location }}</span>
+                <span>{{ job.type }}</span>
+            </div>
+            <p>{{ job.description }}</p>
+            <br>
+            <a href="/job/{{ loop.index }}" class="btn">詳細を見る</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

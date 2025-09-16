@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} - キャリア採用{% endblock %}
+
+{% block content %}
+<div class="content-section">
+    <h1>{{ job.title }}</h1>
+    <div class="job-meta">
+        <span>{{ job.department }}</span>
+        <span>{{ job.location }}</span>
+        <span>{{ job.type }}</span>
+    </div>
+    
+    <h2>職務内容</h2>
+    <p>{{ job.description }}</p>
+    
+    <h2>応募要件</h2>
+    <ul class="requirements-list">
+        {% for requirement in job.requirements %}
+        <li>{{ requirement }}</li>
+        {% endfor %}
+    </ul>
+    
+    <br>
+    <a href="/" class="btn">求人一覧に戻る</a>
+    <a href="#" class="btn" style="margin-left: 1rem;">応募する</a>
+</div>
+{% endblock %}
